@@ -29,6 +29,11 @@ class InterpreterTest(unittest.TestCase):
         machine = run_file("examples/copy_array.csv")
         self.assertEqual(cells(machine, 200, 5), [11, 22, 33, 44, 55])
 
+    def test_not_equal(self):
+        """Разные значения дают 1, равные дают 0."""
+        machine = run_file("examples/ne_demo.csv")
+        self.assertEqual(cells(machine, 20, 2), [1, 0])
+
     def test_truncated_code(self):
         """Обрезанная команда вызывает ошибку."""
         with self.assertRaises(ValueError):

@@ -51,6 +51,7 @@ little-endian.
 границы `start` и `end` включаются.
 
 - `Machine.load`, `Machine.read`, `Machine.write` выполняют команды.
+- `Machine.not_equal` выполняет операцию `!=`.
 - `Machine.execute` выбирает обработчик, `Machine.run` это основной цикл.
 - `decode_command` декодирует команду, `write_dump` пишет дамп.
 
@@ -58,3 +59,8 @@ little-endian.
 
     python src/main.py examples/copy_array.csv build/copy.bin
     python src/interpreter.py build/copy.bin build/copy.csv 200 204
+
+Пример операции `!=` (результат в ячейках 20 и 21: 1 и 0):
+
+    python src/main.py examples/ne_demo.csv build/ne.bin
+    python src/interpreter.py build/ne.bin build/ne.csv 20 21

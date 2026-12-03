@@ -31,15 +31,19 @@ class Machine:
         """Записать аккумулятор в память."""
         self.memory[operand] = self.accumulator
 
+    def not_equal(self, operand):
+        """Сравнить аккумулятор с ячейкой памяти: 1 если не равны."""
+        value = self.memory.get(operand, 0)
+        self.accumulator = int(self.accumulator != value)
+
     def execute(self, command):
         """Выполнить одну декодированную команду."""
         handlers = {
             "load": self.load,
             "read": self.read,
             "write": self.write,
+            "ne": self.not_equal,
         }
-        if command["op"] not in handlers:
-            raise ValueError(f"команда '{command['op']}' не поддерживается")
         handlers[command["op"]](command["b"])
 
     def run(self, code):

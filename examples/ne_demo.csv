@@ -1,0 +1,8 @@
+load,5
+write,10
+load,7
+ne,10
+write,20
+load,5
+ne,10
+write,21
