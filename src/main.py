@@ -1,9 +1,11 @@
-"""Ассемблер УВМ: разбор CSV и построение промежуточного представления."""
+"""Ассемблер УВМ: перевод программы из CSV в машинный код."""
 
 import argparse
 import csv
+import os
 import sys
 
+from encoder import encode_command, encode_program, format_bytes
 from spec import OPCODES, OPERAND_BITS
 
 FIELDS_PER_LINE = 2
@@ -36,11 +38,6 @@ def parse_program(text):
     return program
 
 
-def format_fields(program):
-    """Представить команды в формате полей, как в тесте спецификации."""
-    return "\n".join(f"(A={c['a']}, B={c['b']})" for c in program)
-
-
 def parse_args(argv):
     """Разобрать аргументы командной строки."""
     parser = argparse.ArgumentParser(description="Ассемблер УВМ")
@@ -51,16 +48,26 @@ def parse_args(argv):
     return parser.parse_args(argv)
 
 
+def write_binary(path, data):
+    """Записать машинный код в файл, создав папку при необходимости."""
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "wb") as file:
+        file.write(data)
+
+
 def main(argv=None):
     """Точка входа ассемблера."""
     args = parse_args(argv)
     try:
         with open(args.source, encoding="utf-8-sig") as file:
             program = parse_program(file.read())
+        write_binary(args.output, encode_program(program))
     except (OSError, ValueError) as error:
         sys.exit(f"Ошибка: {error}")
+    print(f"Ассемблировано команд: {len(program)}")
     if args.test:
-        print(format_fields(program))
+        for command in program:
+            print(format_bytes(encode_command(command)))
 
 
 if __name__ == "__main__":

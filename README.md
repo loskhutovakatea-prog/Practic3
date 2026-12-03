@@ -26,9 +26,11 @@ little-endian.
 
 - `parse_row`, `parse_program` строят промежуточное представление:
   список словарей `{"op", "a", "b"}`.
-- `format_fields` выводит поля в формате спецификации.
+- `encode_command`, `encode_program` формируют машинный код.
+- `format_bytes` выводит байты в формате спецификации.
+- `write_binary` сохраняет двоичный файл.
 - `parse_args`, `main` обслуживают командную строку.
-- Аргументы: `source`, `output`, `--test` (вывод полей команд).
+- Аргументы: `source`, `output`, `--test` (вывод байтов команд).
 
 ## Сборка и тесты
 
@@ -37,3 +39,5 @@ little-endian.
 ## Пример
 
     python src/main.py examples/spec_test.csv build/spec.bin --test
+
+Ассемблер выводит число ассемблированных команд.
