@@ -41,3 +41,20 @@ little-endian.
     python src/main.py examples/spec_test.csv build/spec.bin --test
 
 Ассемблер выводит число ассемблированных команд.
+
+## Интерпретатор
+
+    python src/interpreter.py <файл.bin> <дамп.csv> <start> <end>
+
+Память команд (байты программы) отделена от памяти данных (`Machine.memory`).
+Незаписанные ячейки равны 0. Дамп имеет столбцы `address,value`,
+границы `start` и `end` включаются.
+
+- `Machine.load`, `Machine.read`, `Machine.write` выполняют команды.
+- `Machine.execute` выбирает обработчик, `Machine.run` это основной цикл.
+- `decode_command` декодирует команду, `write_dump` пишет дамп.
+
+Пример копирования массива:
+
+    python src/main.py examples/copy_array.csv build/copy.bin
+    python src/interpreter.py build/copy.bin build/copy.csv 200 204
