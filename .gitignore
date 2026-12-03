@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+build/
+*.bin
+.vscode/
+.idea/
+*.zip
