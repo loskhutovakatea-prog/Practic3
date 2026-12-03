@@ -34,6 +34,19 @@ class InterpreterTest(unittest.TestCase):
         machine = run_file("examples/ne_demo.csv")
         self.assertEqual(cells(machine, 20, 2), [1, 0])
 
+    def test_vector_programs(self):
+        """Результат записан в исходный вектор."""
+        cases = {
+            "task": (100, [0, 1, 0, 1, 1, 1, 0]),
+            "example1": (300, [0, 0, 0, 0, 0, 0, 0]),
+            "example2": (400, [1, 1, 1, 1, 1, 1, 1]),
+            "example3": (500, [1, 0, 1, 1, 0, 1, 0]),
+        }
+        for name, (start, expected) in cases.items():
+            with self.subTest(name=name):
+                machine = run_file(f"examples/{name}.csv")
+                self.assertEqual(cells(machine, start, 7), expected)
+
     def test_truncated_code(self):
         """Обрезанная команда вызывает ошибку."""
         with self.assertRaises(ValueError):
